@@ -1,8 +1,6 @@
 # Maestro for Paseo: agent primer
 
-Maestro as a Paseo plugin: work is a folder with a `_work.md` contract, a dispatch is a Paseo agent in its own
-worktree, and a finished run waits at **Needs you** for the owner's gate. `README.md` describes the model and
-`CONTRIBUTING.md` the setup.
+Maestro as a Paseo plugin. `README.md` describes the model and `CONTRIBUTING.md` the setup.
 
 This file stands alone. Codex and Antigravity load no primer from the folders above this
 repository, so nothing here relies on one. `CLAUDE.md` holds `@AGENTS.md`: edit this file only.
