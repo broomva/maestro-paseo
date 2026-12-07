@@ -1370,6 +1370,8 @@ describe("M5, Decisions", () => {
   });
 
   describe("every open ask on the dashboard", () => {
+    // A wake still ahead on the day the test runs: one that has passed is parked for 30 days instead.
+    const WAKE = new Date(Date.now() + 45 * 86_400_000).toISOString().slice(0, 10);
     const quiet = (id: string, extra: Partial<DecisionAsk> = {}) =>
       ask(id, {
         blocking: false,
@@ -1384,10 +1386,10 @@ describe("M5, Decisions", () => {
         headline: `Idea ${id}: develop, park or kill?`,
         options: [
           { id: "develop", label: "Develop", consequence: null, reversible: true, recommended: false },
-          { id: "park", label: "Park until 2026-11-02", consequence: null, reversible: true, recommended: true },
+          { id: "park", label: `Park until ${WAKE}`, consequence: null, reversible: true, recommended: true },
           { id: "kill", label: "Kill", consequence: null, reversible: true, recommended: false },
         ],
-        idea: { initiative: "factory-learnings", idea: `idea ${id}`, source: null, evidence: null, wake: "2026-11-02" },
+        idea: { initiative: "factory-learnings", idea: `idea ${id}`, source: null, evidence: null, wake: WAKE },
         ...extra,
       });
     const hoursAgo = (n: number) => new Date(Date.now() - n * 3_600_000).toISOString();
@@ -1430,7 +1432,7 @@ describe("M5, Decisions", () => {
       asks = [idea("I1")];
       const view = await mount({ tab: "decisions" });
       await view.press(rows(view)[0]);
-      await view.press(inCard(view, "Park until 2026-11-02"));
+      await view.press(inCard(view, `Park until ${WAKE}`));
       await view.press(bar(view, "Answer"));
       expect(sent("ask.answer")).toEqual([
         expect.objectContaining({
@@ -1439,7 +1441,7 @@ describe("M5, Decisions", () => {
           id: "I1",
           hash: asks[0]?.hash,
           option: "park",
-          wake: "2026-11-02",
+          wake: WAKE,
         }),
       ]);
       expect(view.id("undo-toast") !== null).toBe(true);
@@ -1453,7 +1455,7 @@ describe("M5, Decisions", () => {
       ];
       const view = await mount({ tab: "decisions" });
       await view.press(rows(view)[0]);
-      await view.press(inCard(view, "Park until 2026-11-02"));
+      await view.press(inCard(view, `Park until ${WAKE}`));
       await view.press(bar(view, "Answer"));
       const [sentAnswer] = sent("ask.answer") as { wake?: string }[];
       const today = new Date();
